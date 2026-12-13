@@ -1,1 +1,1 @@
-Version A
+Resolved version: A and B
