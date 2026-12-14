@@ -40,3 +40,32 @@ head -n 3 /etc/passwd
 echo "First 3 lines of /etc/group:"
 head -n 3 /etc/group
 
+
+# --- Basic group administration on a TEST group only ---
+GRP="testgrp_demo"
+echo "Group administration demo (needs sudo):"
+if getent group "$GRP" > /dev/null; then
+  echo "Group $GRP already exists"
+else
+  sudo groupadd "$GRP" && echo "Group $GRP created"
+fi
+sudo usermod -aG "$GRP" "$USER" && echo "Added $USER to $GRP"
+getent group "$GRP"
+sudo gpasswd -d "$USER" "$GRP"
+sudo groupdel "$GRP" && echo "Group $GRP deleted"
+
+# --- Basic group administration on a TEST group only ---
+GRP="testgrp_demo"
+
+echo "Group administration demo (needs sudo):"
+
+if getent group "$GRP" > /dev/null; then
+  echo "Group $GRP already exists"
+else
+  sudo groupadd "$GRP" && echo "Group $GRP created"
+fi
+
+sudo usermod -aG "$GRP" "$USER" && echo "Added $USER to $GRP"
+getent group "$GRP"
+sudo gpasswd -d "$USER" "$GRP"
+sudo groupdel "$GRP" && echo "Group $GRP deleted"
