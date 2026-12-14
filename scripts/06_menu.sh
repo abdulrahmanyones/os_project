@@ -35,14 +35,14 @@ show_menu() {
     echo "2) Search and text processing"
     echo "3) Permissions and users"
     echo "4) System information"
-    echo "5) Backup (optional: pass a directory)"
+    echo "5) Backup"
     echo "6) Safe delete a test file"
     echo "0) Exit"
     echo "=============================="
 }
 
 if [ "$1" = "--help" ]; then
-    echo "Usage: $0 [backup_directory]"
+    echo "Usage: $0 [--help]"
     exit 0
 fi
 
