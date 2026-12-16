@@ -15,12 +15,11 @@ run_script() {
 safe_delete() {
     read -p "Enter file name inside $BASE/docs to delete: " name
     target="$BASE/docs/$name"
+
     if [ -z "$name" ]; then
         echo "Error: empty name"
-  elif [[ "$name" == */* ]]; then
-    echo "Error: only file names inside docs are allowed (no /)"
-  elif [[ "$name" == */* ]]; then
-    echo "Error: only file names inside docs are allowed (no /)"
+    elif [[ "$name" == */* ]]; then
+        echo "Error: only file names inside docs are allowed (no /)"
     elif [ ! -f "$target" ]; then
         echo "Error: $target does not exist"
     else
